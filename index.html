@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn trắc nghiệm MS Word và Excel – Bài 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#1c2733;--mute:#5c6b7a;--line:#d5dde6;--word:#2b579a;--word-bg:#e6edf8;--ok:#217346;--ok-bg:#e3f3ea;--bad:#b3261e;--bad-bg:#fbe9e7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171f;--card:#18222c;--ink:#e8eef4;--mute:#9aabbb;--line:#2b3947;--word:#7aa2e3;--word-bg:#1d2d45;--ok:#5cc58a;--ok-bg:#16301f;--bad:#f2837b;--bad-bg:#3a1b19}}
+:root[data-theme="dark"]{--bg:#10171f;--card:#18222c;--ink:#e8eef4;--mute:#9aabbb;--line:#2b3947;--word:#7aa2e3;--word-bg:#1d2d45;--ok:#5cc58a;--ok-bg:#16301f;--bad:#f2837b;--bad-bg:#3a1b19}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.35rem;line-height:1.3;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.stats div{padding:12px 4px;text-align:center;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:1.25rem;line-height:1.2}
+.stats span{font-size:.72rem;color:var(--mute)}
+#sOk b{color:var(--ok)}#sBad b{color:var(--bad)}
+@media (max-width:480px){.stats{grid-template-columns:repeat(3,1fr)}.stats div{border-top:1px solid var(--line)}.stats div:nth-child(-n+3){border-top:0}.stats div:nth-child(4){border-left:0}}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;padding:14px;margin-top:16px;border:0;border-radius:10px;background:var(--word);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;color:var(--mute);border:1px solid var(--line);font-weight:500;margin-top:10px}
+:root:not([data-theme="light"]) .btn{color:#fff}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--word);outline-offset:2px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:4px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--word);transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:.88rem}
+.timer{font-weight:700;color:var(--word);font-variant-numeric:tabular-nums}.timer.low{color:var(--bad)}
+.q{font-size:1.1rem;font-weight:500;margin:0 0 16px;white-space:pre-wrap}
+.opt{display:flex;gap:10px;width:100%;text-align:left;padding:13px 14px;margin-bottom:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.opt em{font-style:normal;font-weight:700;color:var(--word);min-width:1.2em}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok em{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad em{color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin:6px 0 0;padding:12px 14px;border-radius:10px;font-weight:500}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb .note{display:block;color:var(--ink);font-weight:400;font-size:.9rem;margin-top:6px;opacity:.9}
+.score{font-size:3rem;font-weight:700;line-height:1.1;margin:8px 0 0;color:var(--word)}
+.wrong{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+.wrong p{margin:0 0 6px;white-space:pre-wrap}.wrong .y{color:var(--bad)}.wrong .r{color:var(--ok);font-weight:500}
+.empty{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Ôn trắc nghiệm MS Word và Excel – Bài 1</h1>
+<p class="sub">Chọn đáp án để biết đúng hay sai ngay. Thứ tự câu hỏi đảo ngẫu nhiên mỗi lần làm.</p>
+
+<section id="home">
+  <div class="stats">
+    <div><b id="sDone">0</b><span>Đã làm</span></div>
+    <div id="sOk"><b>0</b><span>Đúng</span></div>
+    <div id="sBad"><b>0</b><span>Sai</span></div>
+    <div><b id="sRate">0%</b><span>Tỷ lệ đúng</span></div>
+    <div><b id="sBest">–</b><span>Điểm cao nhất</span></div>
+  </div>
+  <p class="sub" id="count" style="margin-top:14px"></p>
+  <button class="btn" id="start">Bắt đầu làm bài</button>
+  <button class="btn ghost" id="reset">Xóa thống kê</button>
+</section>
+
+<section id="quiz" hidden>
+  <div class="meta"><span id="pos"></span><span id="timer" class="timer"></span><span id="live"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <p class="q" id="qText"></p>
+  <div id="opts"></div>
+  <p class="fb" id="fb" hidden></p>
+  <button class="btn" id="next" hidden>Câu tiếp theo</button>
+</section>
+
+<section id="end" hidden>
+  <p class="sub" style="margin:0">Kết quả lần làm này</p>
+  <p class="score" id="eScore"></p>
+  <p class="sub" id="eDetail"></p>
+  <div id="eWrong"></div>
+  <button class="btn" id="again">Làm lại</button>
+  <button class="btn ghost" id="toHome">Về trang đầu</button>
+</section>
+</main>
+
+<script>
+// Mỗi câu: {q:"Nội dung", o:["A","B","C","D"], a:chỉ số đáp án đúng (0=A, 1=B, 2=C, 3=D), note:"Ghi chú tùy chọn"}
+var QUESTIONS = [
+  { q: "Với MS-Word, muốn cho ẩn / hiện Ribbon thì có thể sử dụng tổ hợp phím",
+    o: ["Ctrl+F1", "Shift+F1", "Alt+F1", "Ctrl+Shift+F1"], a: 0 },
+  { q: "Khi save tài liệu MS-Excel theo dạng thức .xlsx, danh sách Tools trong hộp thoại Save As liệt kê bao nhiêu mục chọn",
+    o: ["1", "2", "3", "Trên 3"], a: 3,
+    note: "Danh sách Tools có Map Network Drive, Save Options, General Options, Web Options, Compress Pictures… (đáp án gợi ý, nên kiểm tra lại trên máy)." },
+  { q: "Trong hộp thoại Word Options, không thể tùy chọn cho / không cho hiện",
+    o: ["Screen Tips", "Phím tắt (nếu có) trong các Screen Tips", "Các ký tự ẩn (Tab character, Space, Paragraph mark…)", "Navigation Pane"], a: 3,
+    note: "Navigation Pane bật/tắt ở tab View, không nằm trong Word Options (đáp án gợi ý, nên kiểm tra lại)." },
+  { q: "Nhóm nào dưới đây có dạng thức file mà MS-Excel chưa save được",
+    o: ["xls, xlsx, xlsm", "xlt, xltx, xltm", "txt, ppt, pdf", "htm, mht, prn"], a: 2,
+    note: "Excel không lưu được định dạng .ppt (của PowerPoint)." },
+  { q: "Trong hộp thoại Word Options, không thể",
+    o: ["Tùy chọn đơn vị đo (Measurement units)", "Khai báo ngôn ngữ mặc định", "Bật / tắt chức năng tự động kiểm tra chính tả", "Định nghĩa AutoText"], a: 3,
+    note: "AutoText định nghĩa bằng Insert > Quick Parts, không phải trong Word Options (đáp án gợi ý, nên kiểm tra lại)." },
+  { q: "Với MS-Word, muốn sắp xếp lại vị trí các nút chức năng trong Quick Access Toolbar thì có thể",
+    o: ["Đè giữ Ctrl + Drag nút này thả sang vị trí đích", "Đè giữ Alt + Drag nút này thả sang vị trí đích", "Đè giữ Shift + Drag nút này thả sang vị trí đích", "Thực hiện trong hộp thoại Word Options"], a: 3,
+    note: "Chắc chắn làm được: File > Options > Quick Access Toolbar, dùng mũi tên lên/xuống. Câu này mình chưa chắc, hãy thử trên Word." },
+  { q: "Với MS-Excel, lệnh File > Open",
+    o: ["Không mở được file có dạng thức .xlsx", "Chỉ mở được file có dạng thức .xlsx", "Mở được file có dạng thức .xlsx và những dạng thức tương thích khác", "Mở được tất cả dạng thức file"], a: 2 },
+  { q: "Với MS-Excel, không thể thiết lập chức năng Protect Sheet khi truy cập tab",
+    o: ["File", "Home", "Review", "View"], a: 3,
+    note: "Protect Sheet có ở File (Info), Home (Format) và Review. Tab View không có." },
+  { q: "Khi sử dụng chức năng in tài liệu, MS-Word không có tùy chọn chỉ in",
+    o: ["Phạm vi được chọn", "Trang hiện hành", "Section hiện hành", "1 số trang được khai báo"], a: 2,
+    note: "Word có Print Selection, Current Page và Custom Print (khai báo số trang), nhưng không có tùy chọn riêng cho Section hiện hành (đáp án gợi ý, nên kiểm tra lại)." },
+  { q: "Với MS-Word, lệnh File > Open",
+    o: ["Không mở được file có dạng thức .docx", "Chỉ mở được file có dạng thức .docx", "Mở được file có dạng thức .docx và những dạng thức tương thích khác", "Mở được tất cả dạng thức file"], a: 2 },
+  { q: "Với MS-Excel, ngoài thao tác double-click vào tên worksheet rồi khai báo lại còn có thể đổi tên cho worksheet bằng cách chọn lệnh Rename Sheet từ tab",
+    o: ["Home", "Data", "Review", "View"], a: 0,
+    note: "Home > Format > Rename Sheet." },
+  { q: "Dạng thức nào dưới đây mà khi save, MS-Excel sẽ tạo đính kèm 1 folder dữ liệu",
+    o: ["xlsm", "htm", "mht", "pdf"], a: 1,
+    note: "Web Page (.htm) tạo thêm thư mục _files chứa hình ảnh và dữ liệu; .mht gói tất cả vào 1 file." },
+  { q: "MS-Word có thể save thành 1 file .docx cho",
+    o: ["Nội dung được chọn", "Trang tài liệu hiện hành", "Một số trang tài liệu tùy chọn", "Toàn bộ tài liệu"], a: 3 },
+  { q: "Với MS-Excel, muốn sắp xếp lại vị trí các nút chức năng trong Quick Access Toolbar thì có thể",
+    o: ["Đè giữ Ctrl + Drag nút này thả sang vị trí đích", "Đè giữ Alt + Drag nút này thả sang vị trí đích", "Đè giữ Shift + Drag nút này thả sang vị trí đích", "Thực hiện trong hộp thoại Excel Options"], a: 3,
+    note: "Chắc chắn làm được trong Excel Options. Câu này mình chưa chắc (giống câu Word), hãy thử lại." },
+  { q: "Giả sử tài liệu MS-Word đáp ứng đủ số trang, muốn in từ trang 10 đến trang 20 và trang số 25 thì mở chức năng in và khai báo mục Pages là",
+    o: ["10.20.25", "10:20,25", "10-20:25", "10-20,25"], a: 3,
+    note: "Dấu gạch ngang cho khoảng trang, dấu phẩy để ngăn cách." },
+  { q: "Với MS-Word, khi văn bản chưa đầy dòng, muốn xuống dòng nhưng không chuyển sang đoạn mới thì có thể sử dụng tổ hợp phím",
+    o: ["Alt+Enter", "Ctrl+Enter", "Shift+Enter", "Ctrl+Shift+ Enter"], a: 2 },
+  { q: "Với MS-Excel, muốn bổ sung nút chức năng vào Quick Access Toolbar thì ngoài việc thiết lập từ hộp thoại Excel Option còn có thể",
+    o: ["Thiết lập từ tab Insert", "Thiết lập từ tab Review", "Thiết lập từ tab View", "Right-click vào nút này trên Ribbon rồi chọn lệnh Add to Quick Access Toolbar"], a: 3 },
+  { q: "Trong hộp thoại Word Options, nếu bật hộp kiểm “Save AutoRecover information…” thì sau mỗi khoảng thời gian được xác lập, chương trình sẽ",
+    o: ["Save lại file hiện hành", "Sao lưu thông tin của tài liệu vào 1 file dự phòng", "Hiện thông báo nhắc save tài liệu", "Phục hồi lại trạng thái của lần save trước đó cho tài liệu"], a: 1,
+    note: "AutoRecover chỉ tạo bản sao lưu dự phòng, không ghi đè file gốc." },
+  { q: "Với MS-Word, muốn thay đổi tỉ lệ zoom tài liệu thì ngoài cách điều khiển thanh trượt zoom ở góc dưới – phải cửa sổ hoặc chọn từ tab View, còn có thể lăn bánh xe chuột kết hợp với đè giữ phím",
+    o: ["Ctrl", "Alt", "Shift", "Esc"], a: 0 },
+  { q: "Với MS-Excel, phát biểu nào sau đây là sai",
+    o: ["Các ký số trong dãy số tự nhiên 1,2,3… được sử dụng để ghi thứ tự hàng trong thanh Row-header", "Các ký số trong dãy số tự nhiên 1,2,3… có thể ghi thứ tự cột trong thanh Column-header", "Các chữ cái tiếng Anh như A, B, C, D, E, F… được sử dụng để ghi thứ tự cột trong thanh Column-header", "Các chữ cái tiếng Anh như A, B, C, D, E, F… có thể ghi thứ tự hàng trong thanh Row-header"], a: 3,
+    note: "Cột có thể hiển thị số (kiểu R1C1), còn hàng luôn là số, không bao giờ là chữ cái." },
+  { q: "Với MS-Word, có thể nhấn phím nào để hiện các Key Tips cho phép truy cập lệnh từ bàn phím",
+    o: ["Ctrl", "Alt", "Shift", "Esc"], a: 1 },
+  { q: "Phát biểu nào sau đây là sai về thanh trạng thái (Status bar) trong MS-Word",
+    o: ["Mặc định được bố trí ở cuối cửa sổ", "Cung cấp các thông tin hữu ích về tài liệu", "Có thể tùy chọn thông tin cần hiển thị từ danh sách liệt kê sẵn", "Với mọi phiên bản MS-Word đều có thể tùy chọn cho ẩn / hiện Status bar"], a: 3 },
+  { q: "Với MS-Excel, muốn đóng tài liệu thì không thể sử dụng tổ hợp phím",
+    o: ["Ctrl+W", "Ctrl+F4", "Alt+W", "Alt+F4"], a: 2,
+    note: "Alt+W mở tab View, không đóng tài liệu." },
+  { q: "Trong hộp thoại Excel Options, không thể tùy chọn",
+    o: ["Hướng di chuyển con trỏ ô khi nhấn phím Enter", "Hướng di chuyển con trỏ ô khi nhấn phím Tab", "Lăn bánh xe chuột để zoom tài liệu mà không cần kết hợp đè giữ phím", "Bổ sung lệnh cho Ribbon và Quick Access Toolbar"], a: 1,
+    note: "Excel Options chỉ chỉnh được hướng sau khi nhấn Enter." },
+  { q: "Theo xác lập ban đầu của MS-Excel, muốn thay đổi tỉ lệ zoom tài liệu thì có thể lăn bánh xe chuột kết hợp với đè giữ phím",
+    o: ["Ctrl", "Alt", "Shift", "Esc"], a: 0 },
+  { q: "Với MS-Word, muốn đóng tài liệu thì không thể sử dụng tổ hợp phím",
+    o: ["Ctrl+W", "Ctrl+F4", "Alt+W", "Alt+F4"], a: 2,
+    note: "Alt+W mở tab View, không đóng tài liệu." },
+  { q: "Với MS-Word, muốn sử dụng chức năng in tài liệu thì có thể sử dụng tổ hợp phím",
+    o: ["Ctrl+I", "Ctrl+P", "Alt+I", "Alt+P"], a: 1 },
+  { q: "Với MS-Word, có bao nhiêu kiểu hiển thị tài liệu",
+    o: ["1", "2", "3", "Trên 3"], a: 3,
+    note: "Print Layout, Read Mode, Web Layout, Outline, Draft." },
+  { q: "Khi save tài liệu MS-Word theo dạng thức .docx, danh sách Tools trong hộp thoại Save As liệt kê bao nhiêu mục chọn",
+    o: ["2", "3", "4", "Trên 4"], a: 3,
+    note: "Đáp án gợi ý (Map Network Drive, Save Options, General Options, Web Options, Compress Pictures…), nên kiểm tra lại." },
+  { q: "Khi sử dụng chức năng in tài liệu MS-Excel, không có tùy chọn",
+    o: ["Kích cỡ (size) và lề (margins) trang in", "In các đường phân cách ô (gridlines) và thanh chứa tiêu đề cột và hàng (Headings)", "In thanh nhập công thức (Formular Bar)", "Số bản in (copies)"], a: 2 },
+  { q: "Dạng thức nào dưới đây mà khi save, MS-Word sẽ tạo đính kèm 1 folder dữ liệu",
+    o: ["dot", "htm", "mht", "pdf"], a: 1 },
+  { q: "Trong hộp thoại Word Options, không thể tùy chọn",
+    o: ["Folder mặc định khi save lần đầu", "Dạng thức [format] file mặc định khi save", "Tên file [file name] mặc định khi save lần đầu", "Nhúng font [Embed fonts] kèm theo tài liệu khi save"], a: 2 },
+  { q: "Với MS-Excel, muốn cho ẩn / hiện Ribbon thì có thể sử dụng tổ hợp phím",
+    o: ["Ctrl+F1", "Shift+F1", "Alt+F1", "Ctrl+Shift+F1"], a: 0 },
+  { q: "Trong hộp thoại Word Options, không thể tùy chọn cho / không cho hiện",
+    o: ["Horizontal ruler", "Vertical ruler", "Horizontal scroll bar", "Vertical scroll bar"], a: 0,
+    note: "Horizontal ruler chỉ bật/tắt ở tab View (đáp án gợi ý, nên kiểm tra lại)." },
+  { q: "Với MS-Word, muốn xóa ký tự liền kề phía sau điểm chèn thì sử dụng phím",
+    o: ["Delete", "Backspace", "Space bar", "Ctrl+X"], a: 0 },
+  { q: "Với những phiên bản save được tài liệu MS-Word theo dạng thức pdf, khi chọn nút lệnh Options từ hộp thoại Save As vẫn chưa có tùy chọn lưu thành 1 file pdf cho",
+    o: ["Nội dung được chọn", "Trang tài liệu hiện hành", "Section hiện hành", "Một số trang tùy chọn"], a: 2 },
+  { q: "Khi soạn thảo với MS-Word, trường hợp nào sau đây sẽ không chuyển sang đoạn mới",
+    o: ["Nhấn Enter", "Nhấn Shift+Enter", "Nhấn Ctrl+Enter", "Nhấn Shift+Ctrl+Enter"], a: 1,
+    note: "Shift+Enter chỉ xuống dòng, không tạo đoạn mới (đáp án gợi ý, nên kiểm tra lại)." },
+  { q: "Khi soạn thảo với MS-Word, muốn chuyển sang đoạn mới thì sử dụng phím",
+    o: ["Enter", "Shift+Enter", "Ctrl+Enter", "Alt+Enter"], a: 0 },
+  { q: "Với MS-Excel, thành phần nào sau đây có thể tùy chọn cho hiện / ẩn từ tab View mà không thể xác lập từ hộp thoại Excel Options",
+    o: ["Ruler", "Formula Bar", "Gridlines", "Headings"], a: 0 },
+  { q: "Với MS-Word, muốn xóa ký tự liền kề phía trước điểm chèn thì sử dụng phím",
+    o: ["Delete", "Backspace", "Space bar", "Ctrl+X"], a: 1 },
+  { q: "Trong hộp thoại Excel Options, nếu bật hộp kiểm “Save AutoRecover information…” thì sau mỗi khoảng thời gian được xác lập, chương trình sẽ tự động",
+    o: ["Save lại file hiện hành", "Sao lưu thông tin của tài liệu vào 1 file dự phòng", "Hiện thông báo nhắc save tài liệu", "Phục hồi lại trạng thái của lần save trước đó cho tài liệu"], a: 1 },
+  { q: "Có thể tùy chọn cho hiện / ẩn thước (Rulers) trong cửa sổ Word khi truy cập tab",
+    o: ["Home", "Insert", "Review", "View"], a: 3 },
+  { q: "Với MS-Excel, có thể nhấn phím nào để hiện các Key Tips cho phép truy cập lệnh từ bàn phím",
+    o: ["F6", "F8", "F10", "F12"], a: 2 },
+  { q: "Với 1 tài liệu MS-Excel, có thể xóa Worksheet",
+    o: ["Duy nhất còn lại", "Duy nhất còn hiện", "Đang ẩn (Hide)", "Đang được bảo vệ (Protect)"], a: 3,
+    note: "Câu này mình chưa chắc, nên kiểm tra lại. Workbook luôn phải còn ít nhất 1 sheet hiện, nên hai đáp án đầu chắc chắn sai." },
+  { q: "Trong hộp thoại Excel Options, không thể tùy chọn",
+    o: ["Folder mặc định khi Open file lần đầu trong ca làm việc", "Folder mặc định khi Save lần đầu", "Dạng thức [format] file mặc định khi save", "Tên file mặc định khi save lần đầu"], a: 3 },
+  { q: "Văn bản trong MS-Word không thể được tạo bằng cách",
+    o: ["Nhập trực tiếp từ bàn phím", "Copy và Paste", "Chèn vào từ file văn bản tương thích", "Chèn bằng nút Screenshot / Trực tiếp scan từ 1 trang in"], a: 3 },
+  { q: "Với MS-Excel, thao tác nào sau đây không thể tạo tài liệu mới",
+    o: ["Chọn File > New", "Lần lượt nhấn các phím F10,F,N,L", "Lần lượt nhấn các phím Alt,F,N,L", "Lần lượt nhấn các phím Ctrl,F,N,L"], a: 3 },
+  { q: "Trong hộp thoại Excel Options, có thể tùy chọn cho hiện / ẩn thành phần nào mà tab View không liệt kê",
+    o: ["Thanh nhập công thức (Formular Bar)", "2 thanh chứa tiêu đề cột và hàng (Headings)", "Lưới phân cách các ô (Gridlines)", "2 Scroll bar"], a: 3 },
+  { q: "Với MS-Word, muốn bổ sung nút chức năng vào Quick Access Toolbar thì ngoài việc thiết lập từ hộp thoại Word Option còn có thể",
+    o: ["Thiết lập từ tab Insert", "Thiết lập từ tab Review", "Thiết lập từ tab View", "Right-click vào nút này trên Ribbon rồi chọn lệnh Add to Quick Access Toolbar"], a: 3 },
+  { q: "Với những phiên bản save được tài liệu MS-Excel theo dạng thức pdf, khi chọn nút lệnh Options từ hộp thoại Save As vẫn chưa có tùy chọn lưu thành 1 file pdf cho",
+    o: ["Phạm vi ô được chọn", "Các Objects được chọn", "Toàn bộ dữ liệu trong worksheet hiện hành", "Toàn bộ dữ liệu trong workbook"], a: 1 },
+  { q: "Với MS-Excel, muốn tạo tài liệu mới thì có thể sử dụng tổ hợp phím",
+    o: ["Alt+N", "Ctrl+N", "Shift+N", "Ctrl+Shif+N"], a: 1 },
+  { q: "Khi sử dụng chức năng in tài liệu MS-Excel, không thể tùy chọn",
+    o: ["Chỉ in trong phạm vi ô được chọn", "Chỉ in hình ảnh và các object được chọn", "In toàn bộ dữ liệu trong worksheet hiện hành", "In toàn bộ dữ liệu trong workbook"], a: 1,
+    note: "Excel có Print Selection, Active Sheets, Entire Workbook (đáp án gợi ý, nên kiểm tra lại)." },
+  { q: "Với MS-Excel, muốn nhân bản worksheet thì có thể drag Sheet Tab thả đến vị trí đích kết hợp với đè giữ phím",
+    o: ["Alt", "Shift", "Ctrl", "Space bar"], a: 2 },
+  { q: "Với 1 tài liệu MS-Excel, không thể",
+    o: ["Bổ sung thêm worksheet", "Di chuyển hoặc nhân bản worksheet", "Cho ẩn (Hide) worksheet", "Xóa worksheet duy nhất còn hiện"], a: 3 },
+  { q: "Với MS-Word, muốn tạo tài liệu mới thì có thể sử dụng tổ hợp phím",
+    o: ["Alt+N", "Ctrl+N", "Shift+N", "Ctrl+Shift+N"], a: 1 },
+  { q: "Với MS-Excel, muốn chức năng Lock Cell có hiệu lực thì",
+    o: ["Không cần điều kiện gì", "Phải Save tài liệu thành file .xlsx", "Phải Protect Workbook", "Phải Protect Sheet"], a: 3 },
+  { q: "Với MS-Excel, muốn sử dụng chức năng in tài liệu thì có thể sử dụng tổ hợp phím",
+    o: ["Ctrl+I", "Ctrl+P", "Alt+I", "Alt+P"], a: 1 },
+  { q: "MS-Excel có thể save thành 1 file .xlsx cho",
+    o: ["Toàn bộ workbook", "Phạm vi ô được chọn", "Worksheet được chọn", "1 số worksheet được chọn"], a: 0 },
+  { q: "Phát biểu nào sau đây là sai về thanh trạng thái (Status bar) trong MS-Excel",
+    o: ["Được bố trí ở cuối cửa sổ", "Cung cấp các thông tin hữu ích về tài liệu", "Có thể tùy chọn thông tin cần hiển thị từ danh sách liệt kê sẵn", "Với mọi phiên bản MS-Word đều có thể tùy chọn cho ẩn / hiện Status bar"], a: 3,
+    note: "Phát biểu này sai vì nói về MS-Word trong khi câu hỏi hỏi về Excel." },
+  { q: "Nhóm nào dưới đây có dạng thức file mà MS-Word chưa save được",
+    o: ["doc, docx, docm", "dot, dotx, dotm", "rtf, htm, mht", "txt, pdf, xls"], a: 3,
+    note: "Word không lưu được định dạng .xls (của Excel)." }
+];
+
+var KEY = "ms-we-bai1-stats";
+var L = ["A","B","C","D"];
+var st = load();
+function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.done==="number")return s}catch(e){}
+  return {done:0,ok:0,bad:0,best:null};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function show(id){["home","quiz","end"].forEach(function(s){$(s).hidden=(s!==id)})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(n){return (Math.round(n*10)/10).toString().replace(".",",")}
+
+function renderHome(){
+  $("sDone").textContent=st.done;
+  $("sOk").firstChild.textContent=st.ok;
+  $("sBad").firstChild.textContent=st.bad;
+  $("sRate").textContent=st.done?Math.round(st.ok*100/st.done)+"%":"0%";
+  $("sBest").textContent=st.best==null?"–":fmt(st.best)+"/10";
+  var n=QUESTIONS.length;
+  $("count").textContent=n?"Hiện có "+n+" câu hỏi. Thời gian làm bài: 60 phút.":"";
+  $("start").hidden=!n;
+  var old=document.querySelector(".empty");if(old)old.remove();
+  if(!n){var d=document.createElement("div");d.className="empty";d.textContent="Chưa có câu hỏi nào. Hãy thêm câu hỏi vào trang.";$("count").after(d)}
+  show("home");
+}
+
+var order,idx,right,wrongs,locked,tId=null,endAt=0,timedOut=false,LIMIT=60*60;
+function pad(n){return n<10?"0"+n:""+n}
+function stopTimer(){if(tId){clearInterval(tId);tId=null}}
+function tick(){
+  var s=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  var el=$("timer");el.textContent="Còn lại "+pad(Math.floor(s/60))+":"+pad(s%60);
+  el.className="timer"+(s<=300?" low":"");
+  if(s<=0){timedOut=true;finish()}
+}
+function startTimer(){stopTimer();endAt=Date.now()+LIMIT*1000;tick();tId=setInterval(tick,500)}
+function begin(){
+  order=shuffle(QUESTIONS);idx=0;right=0;wrongs=[];timedOut=false;startTimer();
+  show("quiz");ask();
+}
+function ask(){
+  var q=order[idx];locked=false;
+  $("pos").textContent="Câu "+(idx+1)+"/"+order.length;
+  $("live").textContent="Đúng: "+right;
+  $("prog").style.width=(idx*100/order.length)+"%";
+  $("qText").textContent=q.q;
+  $("fb").hidden=true;$("next").hidden=true;
+  var box=$("opts");box.innerHTML="";
+  q.o.forEach(function(t,i){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    var e=document.createElement("em");e.textContent=L[i];
+    var s=document.createElement("span");s.textContent=t;
+    b.appendChild(e);b.appendChild(s);
+    b.onclick=function(){pick(i)};
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function pick(i){
+  if(locked)return;locked=true;
+  var q=order[idx],bs=$("opts").children,good=(i===q.a);
+  for(var k=0;k<bs.length;k++){bs[k].disabled=true}
+  bs[q.a].classList.add("ok");
+  if(!good)bs[i].classList.add("bad");
+  st.done++;if(good){st.ok++;right++}else{st.bad++;wrongs.push({q:q,pick:i})}
+  save();
+  var fb=$("fb");fb.hidden=false;fb.className="fb "+(good?"ok":"bad");
+  fb.textContent=good?"Đúng rồi!":"Sai. Đáp án đúng là "+L[q.a]+". "+q.o[q.a];
+  if(q.note){var n=document.createElement("span");n.className="note";n.textContent=q.note;fb.appendChild(n)}
+  $("live").textContent="Đúng: "+right;
+  var nx=$("next");nx.hidden=false;
+  nx.textContent=(idx===order.length-1)?"Xem kết quả":"Câu tiếp theo";
+  nx.focus({preventScroll:true});
+}
+function finish(){
+  stopTimer();
+  var score=right*10/order.length;
+  if(st.best==null||score>st.best)st.best=score;
+  save();
+  $("eScore").textContent=fmt(score)+"/10";
+  $("eDetail").textContent="Đúng "+right+"/"+order.length+" câu"+(st.best===score?" – điểm cao nhất của bạn":" – điểm cao nhất: "+fmt(st.best)+"/10");
+  var un=order.length-right-wrongs.length;
+  if(timedOut||un>0)$("eDetail").textContent=(timedOut?"Hết giờ! ":"")+(un>0?"Chưa làm "+un+" câu. ":"")+$("eDetail").textContent;
+  var w=$("eWrong");w.innerHTML="";
+  if(!wrongs.length){var p=document.createElement("p");p.textContent="Bạn trả lời đúng tất cả các câu.";w.appendChild(p)}
+  else{
+    var h=document.createElement("h2");h.style.fontSize="1.05rem";h.textContent="Các câu làm sai ("+wrongs.length+")";w.appendChild(h);
+    wrongs.forEach(function(x){
+      var d=document.createElement("div");d.className="wrong";
+      var a=document.createElement("p");a.textContent=x.q.q;
+      var b=document.createElement("p");b.className="y";b.textContent="Bạn chọn: "+L[x.pick]+". "+x.q.o[x.pick];
+      var c=document.createElement("p");c.className="r";c.textContent="Đáp án đúng: "+L[x.q.a]+". "+x.q.o[x.q.a];
+      d.appendChild(a);d.appendChild(b);d.appendChild(c);w.appendChild(d);
+    });
+  }
+  show("end");window.scrollTo(0,0);
+}
+$("start").onclick=begin;
+$("again").onclick=begin;
+$("toHome").onclick=renderHome;
+$("next").onclick=function(){idx++;if(idx>=order.length)finish();else ask()};
+$("reset").onclick=function(){
+  if(confirm("Xóa toàn bộ thống kê đã lưu trên trình duyệt này?")){st={done:0,ok:0,bad:0,best:null};save();renderHome()}
+};
+renderHome();
+</script>
+</body>
+</html>
